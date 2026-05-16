@@ -1,4 +1,23 @@
-.ipynb_checkpoints/
+# Byte-compiled / optimized / DLL files
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints
+*/.ipynb_checkpoints/*
+
+# Local environment
+.venv/
+env/
+venv/
+ENV/
+
+# Data
+*.csv
+# *.xlsx (uncomment if you don't want to push data)
+
+# IDEs
+.vscode/
+.idea/
 .DS_Store

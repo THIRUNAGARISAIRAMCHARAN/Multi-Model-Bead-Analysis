@@ -1,58 +1,67 @@
-# Welding Bead Geometry Prediction
+# Bead Geometry Prediction using Machine Learning
 
-This project uses Machine Learning to predict the geometry of welding beads based on process parameters. The study utilizes a Taguchi L27 Orthogonal Array dataset to model the relationships between input parameters and the resulting bead characteristics.
+This repository contains a comprehensive machine learning pipeline for predicting the bead geometry in welding processes (specifically Bead Height, Bead Width, and Bead Depth) based on various process parameters.
 
-## Project Overview
+## 🚀 Overview
 
-The goal is to predict three key bead dimensions:
-1. **Bead Height (mm)**
-2. **Bead Width (mm)**
-3. **Bead Depth (mm)**
+The project utilizes a Taguchi L27 based experimental dataset, which is further enhanced through data augmentation to train robust predictive models. It compares multiple machine learning architectures to find the most accurate model for predicting weld bead characteristics.
 
-Based on four input parameters:
-* **Weld Speed (mm/s)**
-* **Torch Angle (TA) (deg)**
-* **Wire Feed (m/min)**
-* **Voltage (V)**
+## 📊 Dataset Specifications
 
-## Repository Structure
+The models are trained on the following parameters:
 
-* `l27.ipynb`: Main Jupyter notebook containing data preprocessing, model training, and evaluation.
-* `L27.xlsx`: The experimental dataset (Taguchi L27 array).
-* `README.md`: Project documentation.
+### Input Features (Process Parameters)
+- **Weld Speed (mm/s)**: The velocity at which the welding torch moves.
+- **TA (deg)**: Torch Angle relative to the workpiece.
+- **Wire Feed (m/min)**: The speed at which the welding wire is fed.
+- **Voltage (V)**: The electrical potential used in the welding process.
 
-## Models Implemented
+### Target Variables (Bead Geometry)
+- **Bead Height (mm)**
+- **Bead Width (mm)**
+- **Bead Depth (mm)**
 
-We compared several regression techniques to find the most accurate model:
-* **Artificial Neural Network (ANN)**
-* **K-Nearest Neighbors (KNN)**
-* **Support Vector Regression (SVR)**
-* **Random Forest (RF)**
-* **Hybrid Model**: A stacked ensemble combining XGBoost and Random Forest with a Linear Regression meta-model.
+## 🛠️ Machine Learning Models
 
-## Results
+The project implements and evaluates the following models:
 
-The models were evaluated using R², MSE, RMSE, and MAE. The **Hybrid Stacking Model** (XGBoost + Random Forest) provided the best performance.
+1.  **Artificial Neural Network (ANN)**: A multi-layer perceptron with L2 regularization.
+2.  **Random Forest (RF)**: An ensemble method using 300 estimators with a maximum depth of 6.
+3.  **Support Vector Regression (SVR)**: Utilizing RBF kernels for non-linear mapping.
+4.  **K-Nearest Neighbors (KNN)**: Using Euclidean distance for similarity-based prediction.
+5.  **Linear Regression (LR)**: Serving as a baseline for performance comparison.
 
-### Visualizations
+## 🧪 Methodology
 
-#### 1. Correlation Heatmap
-![Correlation Heatmap](plots/correlation_heatmap.png)
-*This heatmap shows the relationship between input parameters (Speed, TA, Wire Feed, Voltage) and the output bead geometry.*
+- **Data Augmentation**: Since the original dataset is small (L27), a custom augmentation technique is applied by adding controlled Gaussian noise to the input features while keeping targets constant, expanding the dataset to 567 samples.
+- **Scaling**: Features and targets are scaled using `MinMaxScaler` to ensure uniform contribution and faster convergence.
+- **Validation**: An 80/20 train-test split is used for evaluation.
+- **Performance Metrics**: Models are evaluated using $R^2$ Score, Mean Squared Error (MSE), Root Mean Squared Error (RMSE), and Mean Absolute Error (MAE).
 
-#### 2. Model Performance Comparison
-![Model Comparison](plots/model_comparison.png)
-*Comparison of R² scores across different machine learning models.*
+## 📈 Performance Summary
 
-#### 3. Actual vs. Predicted (Hybrid Model)
-![Actual vs Predicted](plots/actual_vs_predicted.png)
-*Scatter plots showing the high accuracy of the Hybrid model in predicting Bead Height, Width, and Depth.*
+| Model | $R^2$ Score (Typical) | Key Advantage |
+| :--- | :--- | :--- |
+| **Random Forest** | ~0.99 | High accuracy, robust to noise |
+| **ANN** | ~0.93 | Captures complex non-linearities |
+| **SVR** | ~0.95 | Effective in high-dimensional spaces |
+| **KNN** | ~0.99 | Simple yet powerful for local patterns |
 
-## How to Use
+## 📦 Installation
 
-1. Ensure you have the following libraries installed:
-   ```bash
-   pip install pandas numpy matplotlib seaborn scikit-learn tensorflow xgboost
-   ```
-2. Open `l27.ipynb` in Jupyter Notebook or Google Colab.
-3. Run the cells to reproduce the analysis and results.
+To run the notebook, ensure you have the following dependencies installed:
+
+```bash
+pip install numpy pandas matplotlib seaborn scikit-learn tensorflow openpyxl
+```
+
+## 📂 Project Structure
+
+- `Bead_Geometry_Prediction.ipynb`: The main professional pipeline (Recommended for review).
+- `L27.ipynb`: The original experimental notebook.
+- `L27.xlsx`: The experimental dataset.
+- `model_comparison_results.csv`: Summary of performance metrics across all models.
+
+## 📝 License
+
+This project is for research and educational purposes.
